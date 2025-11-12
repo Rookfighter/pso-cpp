@@ -473,8 +473,9 @@ namespace pso
 
     public:
 
-        ParticleSwarmOptimization()
-            : objective_(), callback_(), weightStrategy_(), threads_(1),
+        template<typename... Args>
+        ParticleSwarmOptimization(Args&&... args)
+            : objective_(std::forward<Args>(args)...), callback_(), weightStrategy_(), threads_(1),
             maxIt_(0), xeps_(static_cast<Scalar>(1e-6)),
             feps_(static_cast<Scalar>(1e-6)), phip_(static_cast<Scalar>(2.0)),
             phig_(static_cast<Scalar>(2.0)), maxVel_(static_cast<Scalar>(0.0)),
