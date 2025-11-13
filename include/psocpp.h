@@ -578,6 +578,11 @@ namespace pso
             weightStrategy_ = weightStrategy;
         }
 
+        void setDice(const std::function<Scalar()> &dice)
+        {
+            dice_ = dice;
+        }
+
         /** Perform minimization with the given bounds and number of particels.
           *
           * The swarm of particles will be drawn uniform randomly within the
