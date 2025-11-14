@@ -583,6 +583,13 @@ namespace pso
             dice_ = dice;
         }
 
+        template <class RandomEngine>
+        void setGen(RandomEngine gen)
+        {
+            std::uniform_real_distribution<Scalar> distrib(0.0, 1.0);
+            dice_ = std::bind(distrib, std::forward<RandomEngine>(gen));
+        }
+
         /** Perform minimization with the given bounds and number of particels.
           *
           * The swarm of particles will be drawn uniform randomly within the
