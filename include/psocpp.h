@@ -473,8 +473,9 @@ namespace pso
 
     public:
 
-        ParticleSwarmOptimization()
-            : objective_(), callback_(), weightStrategy_(), threads_(1),
+        template<typename... Args>
+        ParticleSwarmOptimization(Args&&... args)
+            : objective_(std::forward<Args>(args)...), callback_(), weightStrategy_(), threads_(1),
             maxIt_(0), xeps_(static_cast<Scalar>(1e-6)),
             feps_(static_cast<Scalar>(1e-6)), phip_(static_cast<Scalar>(2.0)),
             phig_(static_cast<Scalar>(2.0)), maxVel_(static_cast<Scalar>(0.0)),
@@ -575,6 +576,18 @@ namespace pso
         void setInertiaWeightStrategy(const InertiaWeightStrategy &weightStrategy)
         {
             weightStrategy_ = weightStrategy;
+        }
+
+        void setDice(const std::function<Scalar()> &dice)
+        {
+            dice_ = dice;
+        }
+
+        template <class RandomEngine>
+        void setGen(RandomEngine gen)
+        {
+            std::uniform_real_distribution<Scalar> distrib(0.0, 1.0);
+            dice_ = std::bind(distrib, std::forward<RandomEngine>(gen));
         }
 
         /** Perform minimization with the given bounds and number of particels.
